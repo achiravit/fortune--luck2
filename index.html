@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วงล้อเซียมซีมหาเฮง</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Prompt", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #3b0764 0, #020617 55%, #000 100%);
+    color: white;
+    text-align: center;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px 40px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 0 0 16px #fb37ff, 0 0 40px #a855f7;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 18px;
+  }
+
+  .app {
+    max-width: 480px;
+    width: 100%;
+  }
+
+  #wheel-container {
+    margin: 20px auto 10px;
+    width: 320px;
+    height: 320px;
+    position: relative;
+  }
+
+  #pointer {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-bottom: 36px solid #f97316;
+    position: absolute;
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.9));
+    z-index: 3;
+  }
+
+  #wheel-glow {
+    position: absolute;
+    inset: 15px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 10%, rgba(251, 191, 36, 0.6), transparent 65%);
+    filter: blur(10px);
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #wheel {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 8px solid rgba(255,255,255,0.35);
+    box-shadow:
+      0 0 20px #ff5cff,
+      0 0 70px #a855f7;
+    transition: transform 4.5s cubic-bezier(0.1, 0.9, 0.25, 1);
+    background: conic-gradient(
+      #ff4bdb 0deg 30deg,
+      #ffdd59 30deg 60deg,
+      #4bcffa 60deg 90deg,
+      #32ff7e 90deg 120deg,
+      #cd84f1 120deg 150deg,
+      #ff9f1a 150deg 180deg,
+      #ff3838 180deg 210deg,
+      #18dcff 210deg 240deg,
+      #7efff5 240deg 270deg,
+      #ffcccc 270deg 300deg,
+      #ffe45e 300deg 330deg,
+      #a29bfe 330deg 360deg
+    );
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wheel-center {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 15%, #ffffff, #d4d4d8 40%, #020617 100%);
+    box-shadow:
+      0 0 16px rgba(255,255,255,0.9),
+      0 0 32px rgba(251, 191, 36, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #020617;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .wheel-center span {
+    font-size: 0.55rem;
+    opacity: 0.7;
+  }
+
+  button {
+    background: linear-gradient(90deg, #ff00c8, #a200ff);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.05rem;
+    border-radius: 999px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 0 15px #ff00ea;
+    transition: 0.18s;
+    font-weight: 600;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 22px #ff3dff;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: 0 0 10px rgba(0,0,0,0.7);
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  #result {
+    margin-top: 22px;
+    text-shadow: 0 0 12px #fb37ff;
+    min-height: 3.5em;
+  }
+
+  .result-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(244, 244, 245, 0.14);
+    border: 1px solid rgba(244, 244, 245, 0.3);
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+  }
+
+  .result-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-detail {
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+
+  #result span.small {
+    display: block;
+    font-size: 0.8rem;
+    opacity: 0.7;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 480px) {
+    #wheel-container {
+      width: 260px;
+      height: 260px;
+    }
+    #wheel {
+      width: 260px;
+      height: 260px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>🔮 วงล้อเซียมซีมหาเฮง 🔮</h1>
+  <div class="subtitle">
+    ตั้งใจเงียบ ๆ สักนิด ตั้งคำถามในใจ แล้วค่อยกดหมุนให้จักรวาลตอบกลับ ✨
+  </div>
+
+  <div id="wheel-container">
+    <div id="pointer"></div>
+    <div id="wheel-glow"></div>
+    <div id="wheel">
+      <div class="wheel-center">
+        SPIN
+        <span>YOUR FATE</span>
+      </div>
+    </div>
+  </div>
+
+  <button id="spinBtn">หมุนเลย</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  const fortunes = [
+    {
+      category: "ความรัก",
+      title: "หัวใจฟู คนที่คิดถึงก็คิดถึงเหมือนกัน",
+      detail: "ช่วงนี้พลังความน่ารักแรงมาก หากมีคนคุยอยู่ เขาจะเริ่มเปิดใจและแสดงท่าทีมากขึ้น ลองชวนคุยด้วยความเป็นตัวเองแบบสบาย ๆ จะยิ่งได้ใจเขาเลย"
+    },
+    {
+      category: "ความรัก",
+      title: "พักใจก่อนนิดนึง",
+      detail: "มีเกณฑ์รู้สึกไม่ค่อยมั่นคง หรือคาดหวังแล้วไม่ได้ดั่งใจ ลองถอยออกมาดูแลตัวเองก่อน เติมพลังให้ตัวเองเต็ม เดี๋ยวคนที่ใช่จะเข้ามาเองในจังหวะที่คุณพร้อมกว่านี้"
+    },
+    {
+      category: "การงาน",
+      title: "โอกาสใหม่กำลังจะเข้ามา",
+      detail: "งานที่ทำเริ่มเห็นทางชัดขึ้น มีเกณฑ์ได้เริ่มโปรเจกต์ใหม่ หรือได้รับความเชื่อใจจากผู้ใหญ่ ถ้ากำลังคิดจะเริ่มอะไรใหม่ ๆ วันนี้เป็นจังหวะที่ดีในการวางแผน"
+    },
+    {
+      category: "การงาน",
+      title: "งานเยอะแต่เอาอยู่",
+      detail: "ช่วงนี้งานอาจถาโถมเข้ามาหลายด้าน แต่คุณมีศักยภาพพอที่จะจัดการได้ แค่ต้องวางลำดับความสำคัญให้ดี และอย่าลืมขอความช่วยเหลือบ้างเมื่อเริ่มเหนื่อย"
+    },
+    {
+      category: "การเงิน",
+      title: "มีเกณฑ์ได้เงินไม่คาดคิด",
+      detail: "อาจได้รายได้เสริมหรือเงินเล็ก ๆ น้อย ๆ จากช่องทางที่ไม่ได้ตั้งใจไว้ เช่น งานพิเศษ ของที่ปล่อยขาย หรือคนใกล้ตัวหยิบยื่นโอกาสมาให้"
+    },
+    {
+      category: "การเงิน",
+      title: "ใช้เงินอย่างมีสติหน่อย",
+      detail: "มีแนวโน้มจะเผลอใช้จ่ายตามอารมณ์ หรือซื้อของเพราะอยากให้รางวัลตัวเอง ลองเช็กบัญชีก่อนตัดสินใจ แล้วแบ่งเงินเก็บเล็ก ๆ ไว้ให้ตัวเองรู้สึกอุ่นใจด้วย"
+    },
+    {
+      category: "สุขภาพ",
+      title: "ร่างกายเริ่มส่งสัญญาณ",
+      detail: "อาจมีอาการล้าสะสม เช่น ปวดเมื่อย ไม่ค่อยหลับลึก หรือเหนื่อยง่ายขึ้น แนะนำให้พักสายตา ดื่มน้ำเยอะ ๆ และหาเวลาขยับร่างกายเบา ๆ ให้เลือดไหลเวียนดีขึ้น"
+    },
+    {
+      category: "สุขภาพ",
+      title: "พลังงานในตัวกำลังดี",
+      detail: "วันนี้เหมาะกับการเริ่มดูแลตัวเองจริงจัง ทั้งออกกำลังกายเบา ๆ ปรับการกิน หรือจัดตารางนอนใหม่ ถ้าลงมือวันนี้ มีโอกาสทำต่อเนื่องได้ยาว ๆ"
+    },
+    {
+      category: "โอกาสใหม่",
+      title: "มีคนชวนไปทำอะไรใหม่ ๆ",
+      detail: "อาจมีเพื่อนหรือคนรู้จักชวนทำกิจกรรม แพลนงาน หรือโปรเจกต์บางอย่าง ลองเปิดใจฟังรายละเอียดดู เพราะมีโอกาสต่อยอดเป็นสิ่งดี ๆ ในอนาคต"
+    },
+    {
+      category: "ครอบครัว / เพื่อน",
+      title: "ความสัมพันธ์รอบตัวนุ่มนวลขึ้น",
+      detail: "บรรยากาศในบ้านหรือในกลุ่มเพื่อนมีแนวโน้มดีขึ้น หากมีเรื่องค้างคา สามารถคุยแบบใจเย็น ๆ และปรับความเข้าใจกันได้ง่ายในช่วงนี้"
+    },
+    {
+      category: "การเติบโตตัวเอง",
+      title: "เวลาของการโฟกัสตัวเอง",
+      detail: "ดวงชี้ว่าเมื่อคุณกลับมาให้เวลากับตัวเอง ทั้งการเรียนรู้ ทักษะใหม่ ๆ หรือทำในสิ่งที่อยากลองจริง ๆ จะเกิดคลิกบางอย่างที่ทำให้มองตัวเองชัดขึ้น"
+    },
+    {
+      category: "ดวงรวมวันนี้",
+      title: "ทุกอย่างกำลังค่อย ๆ เข้าที่",
+      detail: "แม้บางเรื่องจะยังไม่ลงตัวทั้งหมด แต่ภาพรวมถือว่าดี และกำลังค่อย ๆ ไปในทิศทางที่เหมาะกับคุณ แค่ค่อย ๆ เดินไปทีละสเต็ป ไม่ต้องเร่งตัวเองจนเกินไป"
+    }
+  ];
+
+  const wheel = document.getElementById("wheel");
+  const resultEl = document.getElementById("result");
+  const spinBtn = document.getElementById("spinBtn");
+
+  let isSpinning = false;
+  let currentRotation = 0;
+
+  function spin() {
+    if (isSpinning) return;
+    isSpinning = true;
+    spinBtn.disabled = true;
+
+    const segment = 360 / fortunes.length;
+    const extraSpins = 5 + Math.floor(Math.random() * 3);
+    const randomAngle = Math.floor(Math.random() * 360);
+
+    const targetRotation = currentRotation + extraSpins * 360 + randomAngle;
+    currentRotation = targetRotation;
+
+    wheel.style.transform = `rotate(${targetRotation}deg)`;
+
+    setTimeout(() => {
+      const finalAngle = targetRotation % 360;
+      const index = Math.floor(finalAngle / segment);
+      const data = fortunes[index];
+      const now = new Date().toLocaleString("th-TH");
+
+      resultEl.innerHTML = `
+        <div class="result-pill">หมวด : ${data.category}</div>
+        <div class="result-title">${data.title}</div>
+        <div class="result-detail">${data.detail}</div>
+        <span class="small">เวลา : ${now}</span>
+      `;
+
+      isSpinning = false;
+      spinBtn.disabled = false;
+    }, 4600);
+  }
+
+  spinBtn.addEventListener("click", spin);
+</script>
+
+</body>
+</html>
