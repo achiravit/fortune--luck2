@@ -14,20 +14,52 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(circle at top, #3b0764 0, #020617 55%, #000 100%);
+    background:
+      radial-gradient(circle at top, #4c1d95 0, #020617 55%, #000 100%);
     color: white;
     text-align: center;
     display: flex;
     align-items: flex-start;
     justify-content: center;
     padding: 32px 16px 40px;
+    overflow-x: hidden;
+  }
+
+  .app {
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+  }
+
+  /* แสงกลม ๆ ลอย ๆ */
+  .orb {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 20%, #f9a8ff, transparent 60%);
+    opacity: 0.25;
+    filter: blur(2px);
+    pointer-events: none;
+    animation: float 14s infinite alternate ease-in-out;
+  }
+
+  .orb.orb-1 { top: -40px; left: -40px; animation-delay: -2s; }
+  .orb.orb-2 { top: 40%; right: -60px; animation-delay: -5s; width: 160px; height: 160px; }
+  .orb.orb-3 { bottom: -60px; left: 10%; animation-delay: -9s; width: 140px; height: 140px; }
+
+  @keyframes float {
+    0%   { transform: translateY(0) translateX(0); opacity: 0.18; }
+    50%  { transform: translateY(-18px) translateX(10px); opacity: 0.3; }
+    100% { transform: translateY(10px) translateX(-8px); opacity: 0.2; }
   }
 
   h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
+    font-size: 2.25rem;
+    font-weight: 800;
     margin-bottom: 6px;
     text-shadow: 0 0 16px #fb37ff, 0 0 40px #a855f7;
+    letter-spacing: 0.03em;
   }
 
   .subtitle {
@@ -36,13 +68,93 @@
     margin-bottom: 18px;
   }
 
-  .app {
-    max-width: 480px;
-    width: 100%;
+  .glass-card {
+    background: linear-gradient(145deg, rgba(15,23,42,0.9), rgba(30,64,175,0.4));
+    border-radius: 24px;
+    border: 1px solid rgba(148,163,184,0.45);
+    box-shadow:
+      0 0 40px rgba(59,130,246,0.35),
+      0 0 90px rgba(236,72,153,0.25);
+    padding: 22px 16px 26px;
+    position: relative;
+  }
+
+  .glass-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(circle at top, rgba(251,113,133,0.3), transparent 60%);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .glass-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ปุ่มหมวดหมู่ */
+  .category-label {
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-bottom: 6px;
+  }
+
+  .category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .category-btn {
+    border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.6);
+    background: radial-gradient(circle at top left, rgba(236,72,153,0.7), rgba(30,64,175,0.7));
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    color: #e5e7eb;
+    cursor: pointer;
+    transition: 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.75;
+  }
+
+  .category-btn span.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: #f9a8ff;
+  }
+
+  .category-btn:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+    box-shadow: 0 0 12px rgba(236,72,153,0.8);
+  }
+
+  .category-btn.active {
+    border-color: #f9a8ff;
+    box-shadow:
+      0 0 16px rgba(236,72,153,1),
+      0 0 26px rgba(59,130,246,0.9);
+    opacity: 1;
+  }
+
+  .current-cat-text {
+    font-size: 0.85rem;
+    margin-top: 2px;
+    margin-bottom: 4px;
+    opacity: 0.9;
   }
 
   #wheel-container {
-    margin: 20px auto 10px;
+    margin: 14px auto 8px;
     width: 320px;
     height: 320px;
     position: relative;
@@ -66,18 +178,25 @@
     position: absolute;
     inset: 15px;
     border-radius: 999px;
-    background: radial-gradient(circle at 30% 10%, rgba(251, 191, 36, 0.6), transparent 65%);
+    background: radial-gradient(circle at 30% 10%, rgba(251, 191, 36, 0.7), transparent 70%);
     filter: blur(10px);
     opacity: 0.9;
     pointer-events: none;
     z-index: 0;
+    animation: pulse 3.4s infinite ease-in-out;
+  }
+
+  @keyframes pulse {
+    0%   { opacity: 0.5; transform: scale(0.96); }
+    50%  { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 0.6; transform: scale(0.97); }
   }
 
   #wheel {
     width: 320px;
     height: 320px;
     border-radius: 50%;
-    border: 8px solid rgba(255,255,255,0.35);
+    border: 8px solid rgba(255,255,255,0.4);
     box-shadow:
       0 0 20px #ff5cff,
       0 0 70px #a855f7;
@@ -100,6 +219,24 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+  }
+
+  /* เส้นแบ่งเบา ๆ ให้ดูเป็นช่อง ๆ */
+  #wheel::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border-radius: 999px;
+    background-image:
+      repeating-conic-gradient(
+        rgba(15,23,42,0.35) 0deg,
+        rgba(15,23,42,0.35) 1deg,
+        transparent 1deg,
+        transparent 30deg
+      );
+    mix-blend-mode: soft-light;
+    opacity: 0.8;
   }
 
   .wheel-center {
@@ -119,6 +256,8 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
+    position: relative;
+    z-index: 2;
   }
 
   .wheel-center span {
@@ -126,7 +265,7 @@
     opacity: 0.7;
   }
 
-  button {
+  button#spinBtn {
     background: linear-gradient(90deg, #ff00c8, #a200ff);
     border: none;
     padding: 12px 30px;
@@ -138,37 +277,51 @@
     box-shadow: 0 0 15px #ff00ea;
     transition: 0.18s;
     font-weight: 600;
+    position: relative;
+    z-index: 1;
   }
 
-  button:hover:not(:disabled) {
+  button#spinBtn:hover:not(:disabled) {
     transform: translateY(-1px) scale(1.03);
     box-shadow: 0 0 22px #ff3dff;
   }
 
-  button:active:not(:disabled) {
+  button#spinBtn:active:not(:disabled) {
     transform: translateY(1px) scale(0.97);
     box-shadow: 0 0 10px rgba(0,0,0,0.7);
   }
 
-  button:disabled {
+  button#spinBtn:disabled {
     opacity: 0.6;
     cursor: default;
+  }
+
+  #hint {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    opacity: 0.85;
   }
 
   #result {
     margin-top: 22px;
     text-shadow: 0 0 12px #fb37ff;
-    min-height: 3.5em;
+    min-height: 4.2em;
   }
 
   .result-pill {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 12px;
     border-radius: 999px;
     background: rgba(244, 244, 245, 0.14);
     border: 1px solid rgba(244, 244, 245, 0.3);
     font-size: 0.8rem;
     margin-bottom: 6px;
+  }
+
+  .result-pill-icon {
+    font-size: 0.9rem;
   }
 
   .result-title {
@@ -179,7 +332,7 @@
 
   .result-detail {
     font-size: 0.95rem;
-    opacity: 0.95;
+    opacity: 0.97;
   }
 
   #result span.small {
@@ -204,104 +357,211 @@
 <body>
 
 <div class="app">
+  <!-- แสงลอย ๆ -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
   <h1>🔮 วงล้อเซียมซีมหาเฮง 🔮</h1>
   <div class="subtitle">
-    ตั้งใจเงียบ ๆ สักนิด ตั้งคำถามในใจ แล้วค่อยกดหมุนให้จักรวาลตอบกลับ ✨
+    เลือกหัวข้อที่อยากดูให้ชัดในใจ แล้วค่อยหมุนให้จักรวาลตอบกลับอย่างสุภาพแต่ตรงประเด็น ✨
   </div>
 
-  <div id="wheel-container">
-    <div id="pointer"></div>
-    <div id="wheel-glow"></div>
-    <div id="wheel">
-      <div class="wheel-center">
-        SPIN
-        <span>YOUR FATE</span>
+  <div class="glass-card">
+    <div class="glass-inner">
+      <div class="category-label">เลือกหัวข้อที่อยากถาม</div>
+      <div class="category-nav">
+        <button class="category-btn active" data-category="overall">
+          <span class="dot"></span>ดวงรวม
+        </button>
+        <button class="category-btn" data-category="love">
+          <span class="dot"></span>ความรัก
+        </button>
+        <button class="category-btn" data-category="work">
+          <span class="dot"></span>การงาน
+        </button>
+        <button class="category-btn" data-category="money">
+          <span class="dot"></span>การเงิน
+        </button>
+        <button class="category-btn" data-category="health">
+          <span class="dot"></span>สุขภาพ
+        </button>
+        <button class="category-btn" data-category="growth">
+          <span class="dot"></span>การเติบโตตัวเอง
+        </button>
       </div>
+
+      <div class="current-cat-text">
+        ตอนนี้กำลังดูหมวด: <strong id="currentCategoryLabel">ดวงรวมวันนี้</strong>
+      </div>
+
+      <div id="wheel-container">
+        <div id="pointer"></div>
+        <div id="wheel-glow"></div>
+        <div id="wheel">
+          <div class="wheel-center">
+            SPIN
+            <span>YOUR FATE</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="spinBtn">หมุนเลย</button>
+      <div id="hint">ระหว่างที่หมุน ลองหายใจลึก ๆ แล้วสังเกตความรู้สึกของตัวเองไปด้วย</div>
+
+      <div id="result"></div>
     </div>
   </div>
-
-  <button id="spinBtn">หมุนเลย</button>
-
-  <div id="result"></div>
 </div>
 
 <script>
-  const fortunes = [
-    {
-      category: "ความรัก",
-      title: "หัวใจฟู คนที่คิดถึงก็คิดถึงเหมือนกัน",
-      detail: "ช่วงนี้พลังความน่ารักแรงมาก หากมีคนคุยอยู่ เขาจะเริ่มเปิดใจและแสดงท่าทีมากขึ้น ลองชวนคุยด้วยความเป็นตัวเองแบบสบาย ๆ จะยิ่งได้ใจเขาเลย"
-    },
-    {
-      category: "ความรัก",
-      title: "พักใจก่อนนิดนึง",
-      detail: "มีเกณฑ์รู้สึกไม่ค่อยมั่นคง หรือคาดหวังแล้วไม่ได้ดั่งใจ ลองถอยออกมาดูแลตัวเองก่อน เติมพลังให้ตัวเองเต็ม เดี๋ยวคนที่ใช่จะเข้ามาเองในจังหวะที่คุณพร้อมกว่านี้"
-    },
-    {
-      category: "การงาน",
-      title: "โอกาสใหม่กำลังจะเข้ามา",
-      detail: "งานที่ทำเริ่มเห็นทางชัดขึ้น มีเกณฑ์ได้เริ่มโปรเจกต์ใหม่ หรือได้รับความเชื่อใจจากผู้ใหญ่ ถ้ากำลังคิดจะเริ่มอะไรใหม่ ๆ วันนี้เป็นจังหวะที่ดีในการวางแผน"
-    },
-    {
-      category: "การงาน",
-      title: "งานเยอะแต่เอาอยู่",
-      detail: "ช่วงนี้งานอาจถาโถมเข้ามาหลายด้าน แต่คุณมีศักยภาพพอที่จะจัดการได้ แค่ต้องวางลำดับความสำคัญให้ดี และอย่าลืมขอความช่วยเหลือบ้างเมื่อเริ่มเหนื่อย"
-    },
-    {
-      category: "การเงิน",
-      title: "มีเกณฑ์ได้เงินไม่คาดคิด",
-      detail: "อาจได้รายได้เสริมหรือเงินเล็ก ๆ น้อย ๆ จากช่องทางที่ไม่ได้ตั้งใจไว้ เช่น งานพิเศษ ของที่ปล่อยขาย หรือคนใกล้ตัวหยิบยื่นโอกาสมาให้"
-    },
-    {
-      category: "การเงิน",
-      title: "ใช้เงินอย่างมีสติหน่อย",
-      detail: "มีแนวโน้มจะเผลอใช้จ่ายตามอารมณ์ หรือซื้อของเพราะอยากให้รางวัลตัวเอง ลองเช็กบัญชีก่อนตัดสินใจ แล้วแบ่งเงินเก็บเล็ก ๆ ไว้ให้ตัวเองรู้สึกอุ่นใจด้วย"
-    },
-    {
-      category: "สุขภาพ",
-      title: "ร่างกายเริ่มส่งสัญญาณ",
-      detail: "อาจมีอาการล้าสะสม เช่น ปวดเมื่อย ไม่ค่อยหลับลึก หรือเหนื่อยง่ายขึ้น แนะนำให้พักสายตา ดื่มน้ำเยอะ ๆ และหาเวลาขยับร่างกายเบา ๆ ให้เลือดไหลเวียนดีขึ้น"
-    },
-    {
-      category: "สุขภาพ",
-      title: "พลังงานในตัวกำลังดี",
-      detail: "วันนี้เหมาะกับการเริ่มดูแลตัวเองจริงจัง ทั้งออกกำลังกายเบา ๆ ปรับการกิน หรือจัดตารางนอนใหม่ ถ้าลงมือวันนี้ มีโอกาสทำต่อเนื่องได้ยาว ๆ"
-    },
-    {
-      category: "โอกาสใหม่",
-      title: "มีคนชวนไปทำอะไรใหม่ ๆ",
-      detail: "อาจมีเพื่อนหรือคนรู้จักชวนทำกิจกรรม แพลนงาน หรือโปรเจกต์บางอย่าง ลองเปิดใจฟังรายละเอียดดู เพราะมีโอกาสต่อยอดเป็นสิ่งดี ๆ ในอนาคต"
-    },
-    {
-      category: "ครอบครัว / เพื่อน",
-      title: "ความสัมพันธ์รอบตัวนุ่มนวลขึ้น",
-      detail: "บรรยากาศในบ้านหรือในกลุ่มเพื่อนมีแนวโน้มดีขึ้น หากมีเรื่องค้างคา สามารถคุยแบบใจเย็น ๆ และปรับความเข้าใจกันได้ง่ายในช่วงนี้"
-    },
-    {
-      category: "การเติบโตตัวเอง",
-      title: "เวลาของการโฟกัสตัวเอง",
-      detail: "ดวงชี้ว่าเมื่อคุณกลับมาให้เวลากับตัวเอง ทั้งการเรียนรู้ ทักษะใหม่ ๆ หรือทำในสิ่งที่อยากลองจริง ๆ จะเกิดคลิกบางอย่างที่ทำให้มองตัวเองชัดขึ้น"
-    },
-    {
-      category: "ดวงรวมวันนี้",
-      title: "ทุกอย่างกำลังค่อย ๆ เข้าที่",
-      detail: "แม้บางเรื่องจะยังไม่ลงตัวทั้งหมด แต่ภาพรวมถือว่าดี และกำลังค่อย ๆ ไปในทิศทางที่เหมาะกับคุณ แค่ค่อย ๆ เดินไปทีละสเต็ป ไม่ต้องเร่งตัวเองจนเกินไป"
-    }
-  ];
+  const fortunesByCategory = {
+    overall: [
+      {
+        title: "วันนี้เหมาะกับการเริ่มต้นสิ่งใหม่",
+        detail: "หลายอย่างอาจยังไม่ชัดเจนทั้งหมด แต่ถ้าลองเริ่มขยับสักก้าวเล็ก ๆ จะทำให้เห็นภาพใหญ่ชัดขึ้นเรื่อย ๆ อย่ารอให้ทุกอย่างพร้อมเป๊ะ เพราะจังหวะที่ดีจริง ๆ คือจังหวะที่เริ่มลงมือ"
+      },
+      {
+        title: "จังหวะชีวิตกำลังค่อย ๆ เข้าที่",
+        detail: "แม้จะมีเรื่องเล็ก ๆ ที่ทำให้รู้สึกติดขัดบ้าง แต่ภาพรวมถือว่าอยู่ในช่วงที่พลังเริ่มนิ่งขึ้น คุณกำลังเรียนรู้วิธีจัดการทั้งงาน ความสัมพันธ์ และตัวเองได้อย่างสมดุลมากขึ้นทีละนิด"
+      },
+      {
+        title: "ปล่อยบางเรื่องให้เวลาช่วยจัดการ",
+        detail: "มีบางเรื่องที่พยายามคิดหาคำตอบมากไปจนใจล้า ช่วงนี้เหมาะกับการเว้นระยะ ถอยออกมาดูภาพรวม แล้วเชื่อว่าบางคำตอบจะค่อย ๆ ปรากฏขึ้นเองเมื่อคุณไม่กดดันตัวเองจนเกินไป"
+      }
+    ],
+    love: [
+      {
+        title: "ความรู้สึกที่เก็บไว้ในใจเริ่มชัดขึ้น",
+        detail: "ถ้ากำลังมีคนที่แอบรู้สึกดีด้วย ช่วงนี้จะเริ่มมองเห็นมากขึ้นว่าความสัมพันธ์นี้มีโอกาสไปต่อได้แค่ไหน ลองค่อย ๆ เปิดพื้นที่ให้ได้พูดคุยกันในเรื่องลึกขึ้นทีละนิด โดยไม่ต้องรีบกำหนดสถานะ"
+      },
+      {
+        title: "ความสัมพันธ์ต้องการการสื่อสารที่ตรงไปตรงมา",
+        detail: "หากรู้สึกว่าอะไรบางอย่างเริ่มไม่เหมือนเดิม ไม่ใช่สัญญาณแย่เสมอไป แต่อาจเป็นเวลาที่ควรลองคุยกันด้วยความจริงใจ ฟังอีกฝ่ายให้จบ และบอกความต้องการของตัวเองแบบนุ่มนวลแต่ชัดเจน"
+      },
+      {
+        title: "รักตัวเองให้มากกว่าความคาดหวังจากใครคนหนึ่ง",
+        detail: "ถ้ารู้สึกว่าตัวเองวิ่งตามความสัมพันธ์มากไป ดวงชี้ว่า การกลับมาดูแลหัวใจตัวเองก่อนจะช่วยให้ดึงดูดคนที่มองเห็นคุณค่าของคุณได้ชัดขึ้น ไม่จำเป็นต้องฝืนเพื่อให้ใครสักคนอยู่ต่อ"
+      }
+    ],
+    work: [
+      {
+        title: "งานใหม่หรือหน้าที่ใหม่กำลังเรียกหา",
+        detail: "อาจมีโปรเจกต์ งาน หรือโอกาสที่ดูท้าทายเข้ามา ทำให้ต้องใช้ความกล้าและความรับผิดชอบมากขึ้น ถ้าตัดสินใจรับไว้ มีโอกาสพัฒนาฝีมือและภาพลักษณ์ในสายตาคนรอบตัวอย่างชัดเจน"
+      },
+      {
+        title: "โฟกัสที่คุณภาพมากกว่าปริมาณ",
+        detail: "งานอาจเยอะจนรู้สึกอยากทำทุกอย่างให้จบเร็ว แต่ดวงบอกว่า ถ้าให้ความสำคัญกับรายละเอียดและความเรียบร้อย จะได้รับคำชม หรือทำให้ชื่อเสียงเรื่องการทำงานของคุณดูน่าเชื่อถือขึ้นมาก"
+      },
+      {
+        title: "อย่าลืมแยกระหว่างงานกับคุณค่าของตัวเอง",
+        detail: "ช่วงนี้อาจมีคำวิจารณ์ หรือความกดดันจากงานเข้ามา ทำให้รู้สึกเหมือนตัวเองยังไม่ดีพอ ให้จำไว้ว่างานคือสิ่งที่คุณทำ ไม่ใช่ตัวตนทั้งหมดของคุณ ให้โอกาสตัวเองเรียนรู้ แทนการกดดันตัวเองจนเหนื่อยเกินไป"
+      }
+    ],
+    money: [
+      {
+        title: "มีเกณฑ์ได้เงินจากความสามารถตัวเอง",
+        detail: "รายได้ที่เข้ามาในช่วงนี้ เกิดจากความขยันและทักษะที่คุณสะสมมาอย่างต่อเนื่อง แม้อาจไม่ใช่จำนวนที่เปลี่ยนชีวิตทันที แต่เป็นสัญญาณดีว่าคุณกำลังเดินมาถูกทางเรื่องการหาเงินด้วยตัวเอง"
+      },
+      {
+        title: "จัดระเบียบการใช้เงิน จะสบายใจขึ้นเยอะ",
+        detail: "หากรู้สึกว่าเงินไหลออกเร็วเกินไป ดวงแนะนำให้ลองจดรายจ่ายง่าย ๆ สักหนึ่งสัปดาห์ คุณจะเริ่มเห็นรูปแบบการใช้เงินของตัวเอง และรู้ว่าควรลดอะไร เพื่อให้ยังใช้ชีวิตได้แบบไม่อึดอัดเกินไป"
+      },
+      {
+        title: "ใช้เงินเพื่อตัวเองอย่างมีความหมาย",
+        detail: "วันนี้เหมาะกับการให้รางวัลตัวเองเล็ก ๆ น้อย ๆ ในสิ่งที่ช่วยเติมพลัง เช่น ของที่ใช้ได้นาน ประสบการณ์ดี ๆ หรืออะไรที่ทำให้รู้สึกภูมิใจในตัวเอง ไม่ใช่แค่ซื้อเพราะอยากหนีความเครียดชั่วคราว"
+      }
+    ],
+    health: [
+      {
+        title: "ร่างกายขอให้คุณพักให้เต็มจริง ๆ สักครั้ง",
+        detail: "ถ้าเริ่มรู้สึกเพลียง่าย หลับไม่สนิท หรือปวดเมื่อยเรื้อรัง ดวงบอกว่าการพักผ่อนที่มีคุณภาพสำคัญกว่าการพักแบบเลื่อนโทรศัพท์ไปเรื่อย ๆ ลองให้เวลากับการปิดจอและพักแบบไม่รู้สึกผิดดูสักคืน"
+      },
+      {
+        title: "เริ่มต้นดูแลตัวเองแบบค่อยเป็นค่อยไป",
+        detail: "ไม่จำเป็นต้องเปลี่ยนชีวิตทั้งหมดในวันเดียว ลองเริ่มจากการดื่มน้ำให้มากขึ้น ขยับร่างกายเบา ๆ หรือเข้านอนเร็วขึ้นครึ่งชั่วโมง การเปลี่ยนแปลงเล็ก ๆ เหล่านี้จะสะสมเป็นผลลัพธ์ที่ชัดในอีกไม่นาน"
+      },
+      {
+        title: "สุขภาพใจสำคัญพอ ๆ กับสุขภาพกาย",
+        detail: "หากมีเรื่องกดดันอยู่ในหัวตลอดเวลา ช่วงนี้เหมาะกับการหาคนที่ไว้ใจได้สักคนมาคุย หรือเขียนระบายความคิดลงกระดาษ การยอมรับความรู้สึกของตัวเองอย่างตรงไปตรงมาคือจุดเริ่มต้นของการเยียวยาที่ดี"
+      }
+    ],
+    growth: [
+      {
+        title: "ถึงเวลายอมรับความสามารถของตัวเองมากขึ้น",
+        detail: "ดวงชี้ว่าคุณอาจกำลังมองข้ามสิ่งที่ตัวเองทำได้ดีไปหลายอย่าง ลองย้อนกลับไปดูว่าในช่วงปีที่ผ่านมา คุณพาตัวเองผ่านอะไรมาบ้าง แล้วให้เครดิตตัวเองในทุกก้าวเล็ก ๆ ที่ผ่านมาด้วย"
+      },
+      {
+        title: "เรียนรู้จากความผิดพลาดโดยไม่ต้องโทษตัวเองซ้ำ",
+        detail: "หากมีเรื่องที่ยังติดอยู่ในใจว่าทำได้ไม่ดีพอ ดวงบอกว่าแทนที่จะย้อนกลับไปตำหนิตัวเอง ให้ลองมองเหตุการณ์นั้นในมุมของบทเรียน ว่ามันสอนอะไรคุณบ้าง แล้วใช้สิ่งนั้นเป็นแรงผลักในก้าวต่อไป"
+      },
+      {
+        title: "เส้นทางของคุณไม่จำเป็นต้องเหมือนใคร",
+        detail: "อาจมีช่วงที่เผลอเปรียบเทียบตัวเองกับคนรอบข้าง แล้วรู้สึกว่าตัวเองช้ากว่าหรือด้อยกว่า ดวงเตือนเบา ๆ ว่าแต่ละคนมีจังหวะชีวิตของตัวเอง สิ่งสำคัญคือการเดินไปข้างหน้าที่เหมาะกับหัวใจของคุณจริง ๆ"
+      }
+    ]
+  };
+
+  const categoryNames = {
+    overall: "ดวงรวมวันนี้",
+    love: "ความรัก",
+    work: "การงาน",
+    money: "การเงิน",
+    health: "สุขภาพ",
+    growth: "การเติบโตตัวเอง"
+  };
+
+  const categoryIcons = {
+    overall: "✨",
+    love: "💗",
+    work: "💼",
+    money: "💰",
+    health: "🌿",
+    growth: "🌙"
+  };
 
   const wheel = document.getElementById("wheel");
   const resultEl = document.getElementById("result");
   const spinBtn = document.getElementById("spinBtn");
+  const currentCategoryLabel = document.getElementById("currentCategoryLabel");
+  const categoryButtons = document.querySelectorAll(".category-btn");
 
   let isSpinning = false;
   let currentRotation = 0;
+  let currentCategory = "overall";
+
+  function setCategory(cat) {
+    if (!fortunesByCategory[cat]) return;
+    if (isSpinning) return;
+
+    currentCategory = cat;
+    currentCategoryLabel.textContent = categoryNames[cat];
+
+    categoryButtons.forEach(btn => {
+      if (btn.dataset.category === cat) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+
+    // เคลียร์ผลเก่าเบา ๆ
+    resultEl.innerHTML = "";
+  }
+
+  categoryButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      setCategory(btn.dataset.category);
+    });
+  });
 
   function spin() {
     if (isSpinning) return;
     isSpinning = true;
     spinBtn.disabled = true;
 
-    const segment = 360 / fortunes.length;
+    const list = fortunesByCategory[currentCategory];
+    const segment = 360 / list.length;
     const extraSpins = 5 + Math.floor(Math.random() * 3);
     const randomAngle = Math.floor(Math.random() * 360);
 
@@ -313,11 +573,17 @@
     setTimeout(() => {
       const finalAngle = targetRotation % 360;
       const index = Math.floor(finalAngle / segment);
-      const data = fortunes[index];
+      const data = list[index];
       const now = new Date().toLocaleString("th-TH");
 
+      const icon = categoryIcons[currentCategory] || "✨";
+      const catName = categoryNames[currentCategory] || "ดวงรวม";
+
       resultEl.innerHTML = `
-        <div class="result-pill">หมวด : ${data.category}</div>
+        <div class="result-pill">
+          <span class="result-pill-icon">${icon}</span>
+          <span>หมวด: ${catName}</span>
+        </div>
         <div class="result-title">${data.title}</div>
         <div class="result-detail">${data.detail}</div>
         <span class="small">เวลา : ${now}</span>
@@ -333,3 +599,4 @@
 
 </body>
 </html>
+
